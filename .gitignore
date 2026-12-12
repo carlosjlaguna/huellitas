@@ -1,0 +1,14 @@
+
+# Dependencias de Node / Vite
+node_modules/
+
+# Archivos compilados de Python
+__pycache__/
+*.py[cod]
+
+# Dependencias de Node / Vite
+node_modules/
+
+# Archivos compilados de Python
+__pycache__/
+*.py[cod]

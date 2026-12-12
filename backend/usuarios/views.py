@@ -1,4 +1,12 @@
 from django.shortcuts import render
+from django.contrib.auth import get_user_model
+from rest_framework import viewsets
+
+from .permissions import EsAdministrador
+from .serializers import UsuarioSerializer
+
+Usuario = get_user_model()
+
 
 # VISTAS DE LA APLICACIÓN USUARIOS - HUELLITAS
 
@@ -40,3 +48,10 @@ def registro_view(request):
     """
     # Genera la vista de registro de cuentas nuevas en la plataforma Huellitas
     return render(request, 'usuarios/registro.html')
+
+
+
+class UsuarioViewSet(viewsets.ModelViewSet):
+    queryset = Usuario.objects.all().order_by("id")
+    serializer_class = UsuarioSerializer
+    permission_classes = [EsAdministrador]
